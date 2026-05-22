@@ -10,12 +10,12 @@ function dema(values, period) {
     const ema1 = ema(values, period);
     const ema2 = ema(ema1, period);
     const result = [];
-    const warmup = (period - 1) * 2;
-    for (let i = 0; i < values.length; i++) {
-        if (i < warmup) {
+    const warmup = period * 2 - 1;
+    for (let i = 0; i < values.length - 1; i++) {
+        if (i <= warmup) {
             result.push(NaN);
         } else {
-            result.push(2 * ema1[i] - ema2[i - 1]);
+            result.push(2 * ema1[i] - ema2[i]);
         }
     }
     return result;
